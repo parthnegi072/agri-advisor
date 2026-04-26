@@ -153,9 +153,9 @@ js/config.js
 
 ## 👨‍💻 Author
 
-**[Your Name]**  
-B.Tech CSE | 6th Semester  
-Roll No: [Your Roll No]  
+**[Parth Negi]**  
+B.Tech IT | 6th Semester  
+Roll No: 05314803123  
 Subject: Web Technology  
 
 ---
