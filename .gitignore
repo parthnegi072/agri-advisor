@@ -1,0 +1,16 @@
+# KrishiMitra – .gitignore
+
+# If you put REAL API keys in config.js, uncomment the line below:
+# js/config.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log

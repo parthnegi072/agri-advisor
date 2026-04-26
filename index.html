@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KrishiMitra – Agriculture Advisory</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="brand">🌾 KrishiMitra</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#weather">Weather</a></li>
+      <li><a href="#tips">Tips</a></li>
+      <li><a href="#advisor">AI Advisor</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="badge">Smart Farming Assistant</span>
+      <h1>Grow Smarter.<br/><em>Farm Better.</em></h1>
+      <p>Real-time weather data, AI-powered crop advice, pest alerts, and dynamic farming tips — all in one place.</p>
+      <div class="hero-btns">
+        <a href="#weather" class="btn-primary">Check Weather</a>
+        <a href="#advisor" class="btn-outline">Ask AI Advisor</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="floating-card fc1">🌤️ Clear skies today</div>
+      <div class="floating-card fc2">🌱 Sow wheat now</div>
+      <div class="floating-card fc3">🐛 Aphid alert!</div>
+    </div>
+  </section>
+
+  <!-- WEATHER SECTION -->
+  <section class="section" id="weather">
+    <div class="section-header">
+      <h2>Live <span>Weather</span></h2>
+      <p>Enter your city to get current conditions and farming advice</p>
+    </div>
+    <div class="weather-search">
+      <input type="text" id="cityInput" placeholder="Enter city name (e.g. Rohtak)..." />
+      <button onclick="fetchWeather()" class="btn-primary">Get Weather</button>
+    </div>
+    <div id="weatherResult" class="weather-card hidden"></div>
+    <div id="weatherTip" class="weather-tip hidden"></div>
+  </section>
+
+  <!-- DYNAMIC TIPS -->
+  <section class="section tips-section" id="tips">
+    <div class="section-header">
+      <h2>Dynamic <span>Farming Tips</span></h2>
+      <p>Filter tips by category — updated regularly</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="tab active" onclick="filterTips('all', this)">All</button>
+      <button class="tab" onclick="filterTips('crop', this)">🌾 Crop & Soil</button>
+      <button class="tab" onclick="filterTips('pest', this)">🐛 Pest Control</button>
+      <button class="tab" onclick="filterTips('weather', this)">🌦️ Weather</button>
+      <button class="tab" onclick="filterTips('irrigation', this)">💧 Irrigation</button>
+    </div>
+    <div class="tips-grid" id="tipsGrid"></div>
+  </section>
+
+  <!-- AI ADVISOR -->
+  <section class="section advisor-section" id="advisor">
+    <div class="section-header">
+      <h2>AI <span>Crop Advisor</span></h2>
+      <p>Ask anything about farming — powered by Gemini AI</p>
+    </div>
+    <div class="chat-box">
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot">
+          <span class="avatar">🌾</span>
+          <div class="bubble">Namaste! I'm KrishiMitra AI. Ask me about crops, soil, pests, irrigation, or any farming question!</div>
+        </div>
+      </div>
+      <div class="quick-prompts">
+        <button onclick="quickAsk('Best crops for June in Haryana?')">🌾 June crops in Haryana</button>
+        <button onclick="quickAsk('How to treat aphid infestation?')">🐛 Treat aphids</button>
+        <button onclick="quickAsk('Irrigation tips for wheat?')">💧 Wheat irrigation</button>
+        <button onclick="quickAsk('Soil preparation for paddy?')">🌱 Paddy soil prep</button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="userQuery" placeholder="Ask your farming question..." />
+        <button onclick="askAI()" class="btn-primary">Ask</button>
+      </div>
+      <p class="api-note">⚠️ Add your Gemini API key in <code>js/config.js</code> to enable AI responses.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>🌾 KrishiMitra — Agriculture Advisory Portal &nbsp;|&nbsp; Web Technology Mini Project, 6th Semester</p>
+    <p>Uses <strong>OpenWeatherMap API</strong> + <strong>Google Gemini API</strong></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/tips.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/advisor.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
